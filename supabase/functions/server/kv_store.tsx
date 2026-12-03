@@ -1,0 +1,10 @@
+import { createClient } from "jsr:@supabase/supabase-js@2.49.8";
+const client = () => createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"));
+const table = () => client().schema("public").from("kv_store_16e069d6");
+export const set = async (key: string, value: any): Promise<void> => { const { error } = await table().upsert({ key, value }); if (error) throw new Error(error.message); };
+export const get = async (key: string): Promise<any> => { const { data, error } = await table().select("value").eq("key", key).maybeSingle(); if (error) throw new Error(error.message); return data?.value; };
+export const del = async (key: string): Promise<void> => { const { error } = await table().delete().eq("key", key); if (error) throw new Error(error.message); };
+export const mset = async (keys: string[], values: any[]): Promise<void> => { const { error } = await table().upsert(keys.map((key, index) => ({ key, value: values[index] }))); if (error) throw new Error(error.message); };
+export const mget = async (keys: string[]): Promise<any[]> => { const { data, error } = await table().select("value").in("key", keys); if (error) throw new Error(error.message); return data?.map((item) => item.value) ?? []; };
+export const mdel = async (keys: string[]): Promise<void> => { const { error } = await table().delete().in("key", keys); if (error) throw new Error(error.message); };
+export const getByPrefix = async (prefix: string): Promise<any[]> => { const { data, error } = await table().select("key, value").like("key", prefix + "%"); if (error) throw new Error(error.message); return data?.map((item) => item.value) ?? []; };
