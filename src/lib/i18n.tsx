@@ -811,12 +811,12 @@ export function useLanguage() {
 
 export function LanguageSwitcher({ className = "", variant = "default" }: { className?: string; variant?: "default" | "floating" }): ReactNode {
   const { language } = useLanguage();
-  if (variant === "floating") return <div className={`grid gap-1.5 ${className}`}>
-    <span className="px-1 text-[8px] font-bold uppercase tracking-[.2em] text-[#8a744f]">Language · Langue</span>
-    <div aria-label="Choose language" className="grid grid-cols-2 gap-1 rounded-xl bg-[#e9e3d4] p-1" role="group">
-      {(["en", "fr"] as const).map((option) => <button key={option} aria-pressed={language === option} className={`min-w-[3.25rem] rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a744f] ${language === option ? "bg-[#10261f] text-[#f7f2e8] shadow-sm" : "text-[#10261f]/65 hover:bg-white/70 hover:text-[#10261f]"}`} onClick={() => setLanguage(option)} title={option === "fr" ? "Français" : "English"} type="button">{option}</button>)}
-    </div>
-  </div>;
+  if (variant === "floating") return <label className={`inline-flex items-center ${className}`} aria-label="Language">
+    <span className="sr-only">Language / Langue</span>
+    <select aria-label="Language" title={language === "fr" ? "Langue" : "Language"} className="cursor-pointer border-0 bg-transparent px-3 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#10261f] outline-none focus-visible:ring-2 focus-visible:ring-[#8a744f]" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
+      <option className="text-black" value="en">EN</option><option className="text-black" value="fr">FR</option>
+    </select>
+  </label>;
   return <label className={`inline-flex items-center gap-2 ${className}`} aria-label="Language">
     <span className="sr-only">Language / Langue</span>
     <select aria-label="Language" title={language === "fr" ? "Langue" : "Language"} className="rounded-full border border-current/20 bg-transparent px-2 py-1 text-[10px] font-semibold uppercase tracking-wider" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
