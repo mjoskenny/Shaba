@@ -4,8 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 // overrides for deployments that intentionally target a different Supabase project.
 const defaultSupabaseUrl = "https://xkdkiznlmasseskakjkd.supabase.co";
 const defaultSupabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhrZGtpem5sbWFzc2Vza2FramtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2MzMzOTUsImV4cCI6MjEwNzIwOTM5NX0.7zxgG9WjBFTyaU8rqHjALzZgwJTKoRCcPyzt0lF4prw";
-const configuredSupabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || (import.meta.env.DEV ? defaultSupabaseUrl : "");
-const configuredSupabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || (import.meta.env.DEV ? defaultSupabaseAnonKey : "");
+const configuredSupabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || defaultSupabaseUrl;
+const configuredSupabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || defaultSupabaseAnonKey;
 
 export const isSupabaseConfigured = Boolean(configuredSupabaseUrl && configuredSupabaseAnonKey);
 const supabaseUrl = configuredSupabaseUrl;

@@ -813,7 +813,7 @@ export function LanguageSwitcher({ className = "", variant = "default" }: { clas
   const { language } = useLanguage();
   if (variant === "floating") return <label className={`inline-flex items-center ${className}`} aria-label="Language">
     <span className="sr-only">Language / Langue</span>
-    <select aria-label="Language" title={language === "fr" ? "Langue" : "Language"} className="cursor-pointer border-0 bg-transparent px-3 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#10261f] outline-none focus-visible:ring-2 focus-visible:ring-[#8a744f]" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
+    <select aria-label="Language" title={language === "fr" ? "Langue" : "Language"} className="cursor-pointer border-0 bg-transparent px-3 py-2 text-xs font-bold uppercase tracking-[.12em] text-[#f7f2e8] outline-none focus-visible:ring-2 focus-visible:ring-[#d4b05c]" value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
       <option className="text-black" value="en">EN</option><option className="text-black" value="fr">FR</option>
     </select>
   </label>;

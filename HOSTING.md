@@ -3,7 +3,7 @@
 ## Static storefront
 
 1. The production site is hosted on Vercel. `vercel.json` configures SPA deep-link rewrites, security headers, and route-specific cache rules. `public/_headers` and `public/_redirects` remain for static hosts that support those files; Vercel does not apply them.
-2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as build-time environment variables, then run `pnpm install --frozen-lockfile` and `pnpm run check`.
+2. The storefront defaults to its public SHABA Supabase URL and anon key, so a Vercel build works without extra environment setup. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as build-time variables only when deploying against a different Supabase project, then run `pnpm install --frozen-lockfile` and `pnpm run check`.
 3. Deploy the generated `dist/` directory (or let Vercel build it from this repository). The Vercel rewrite enables React Router deep links; the header rules set a restrictive CSP, common security headers, immutable asset caching, and no-store for admin routes.
 4. If using a custom Supabase hostname or a different font provider, update the CSP in `public/_headers` to allow only the required origins. Verify the policy in browser devtools after deployment.
 5. Confirm that `/admin` and product deep links load directly and that the response headers are present on both the root page and deep links.

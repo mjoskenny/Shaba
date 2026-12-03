@@ -167,7 +167,7 @@ export function SiteLayout() {
           )}
         </header>
       </div>
-      <div className="fixed bottom-5 right-4 z-[60] rounded-xl bg-[#f7f2e8] p-1.5 shadow-[0_8px_24px_rgba(16,38,31,0.22)] sm:bottom-7 sm:right-7">
+      <div className="fixed bottom-5 right-4 z-[60] rounded-full bg-[#10261f] p-1.5 shadow-[0_8px_24px_rgba(16,38,31,0.3)] sm:bottom-7 sm:right-7">
         <LanguageSwitcher variant="floating" />
       </div>
       {!isHomePage && !isProductPage && (
