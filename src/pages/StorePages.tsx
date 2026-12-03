@@ -151,7 +151,6 @@ export function SiteLayout() {
               <Wordmark />
             </div>
             <div className="ml-auto flex items-center gap-5 text-[10px] font-semibold uppercase tracking-[0.16em]">
-              <LanguageSwitcher />
               <Link aria-label={`Bag with ${cartCount} items`} className="flex items-center gap-2 transition-colors hover:text-gold" to="/cart">
                 <NavIcon name="bag" />
                 <span className="hidden sm:inline">{t("Bag")}</span>
@@ -167,6 +166,9 @@ export function SiteLayout() {
             </nav>
           )}
         </header>
+      </div>
+      <div className="fixed bottom-5 right-4 z-[60] rounded-full bg-forest text-sand shadow-lg ring-1 ring-sand/20 sm:bottom-7 sm:right-7">
+        <LanguageSwitcher className="px-1 py-0.5" />
       </div>
       {!isHomePage && !isProductPage && (
         <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-14">
