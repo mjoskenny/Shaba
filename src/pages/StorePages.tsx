@@ -167,8 +167,8 @@ export function SiteLayout() {
           )}
         </header>
       </div>
-      <div className="fixed bottom-5 right-4 z-[60] rounded-full bg-forest text-sand shadow-lg ring-1 ring-sand/20 sm:bottom-7 sm:right-7">
-        <LanguageSwitcher className="px-1 py-0.5" />
+      <div className="fixed bottom-5 right-4 z-[60] rounded-2xl border border-[#d4b05c]/70 bg-[#f7f2e8] p-2.5 shadow-[0_12px_35px_rgba(16,38,31,0.24)] sm:bottom-7 sm:right-7">
+        <LanguageSwitcher variant="floating" />
       </div>
       {!isHomePage && !isProductPage && (
         <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-14">
